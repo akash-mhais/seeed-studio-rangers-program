@@ -8,7 +8,7 @@ Hi Alison,
 
 Thank you for the March training recap and the hands-on assignment! The session on Edge Vision AI was incredibly insightful — it really connected the dots between the sensor-level work from M1 and the real-world power of local AI inference.
 
-Following the training, I have completed the **M4 Edge Vision AI** assignment. Building on my earlier M1 submission (Smart Office HVAC Optimization), I have evolved the project from basic PIR-based motion detection to **AI-driven occupancy counting using the Seeed reCamera**.
+Following the training, I have completed the **M4 Edge Vision AI upgrade**. Building on my earlier M1 submission (Smart Office HVAC Optimization), I have evolved the project from basic PIR-based motion detection to **AI-driven occupancy counting using the Seeed reCamera**.
 
 My submission covers:
 - **3-Sentence Competitive Analysis** — PIR vs Cloud vs reCamera
@@ -20,10 +20,11 @@ My submission covers:
 
 📄 **You can view my full M4 documentation here:**
 🔗 **https://akash-mhais.github.io/seeed-studio-rangers-program/m4/**
-*(Note: I will update the link once the page is hosted)*
 
-📄 **My previous M1 assignment is still live at:**
+📄 **My root repository (including the M1 assignment) is live at:**
 🔗 **https://akash-mhais.github.io/seeed-studio-rangers-program/**
+
+I've also added a launch button on the M1 homepage to make it easy to navigate to the new Module 4 upgrade!
 
 I'm looking forward to the next training session and continuing to build on this foundation!
 
