@@ -149,6 +149,34 @@
             color: white;
         }
 
+        .m4-link {
+            margin-top: 40px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--accent);
+            color: white;
+            padding: 14px 28px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 16px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 10px 15px -3px rgba(139, 92, 246, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 10;
+        }
+
+        .m4-link:hover {
+            transform: translateY(-2px);
+            background: var(--accent-dark);
+            box-shadow: 0 20px 25px -5px rgba(139, 92, 246, 0.4);
+        }
+
+        .m4-link .icon {
+            font-size: 20px;
+        }
+
         /* ===== MAIN CONTENT ===== */
         .content {
             max-width: 900px;
@@ -741,6 +769,11 @@
                     <div class="cover-meta-value">March 2026</div>
                 </div>
             </div>
+
+            <a href="m4/index.html" class="m4-link">
+                <span class="icon">🚀</span>
+                View Module 4: Edge Vision AI Upgrade
+            </a>
         </div>
     </div>
 

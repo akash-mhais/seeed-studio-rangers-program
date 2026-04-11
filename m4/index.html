@@ -362,7 +362,7 @@
             <p>Before jumping into the system design, I spent some time going through the <a href="https://wiki.seeedstudio.com/recamera_getting_started/" target="_blank">Seeed Wiki pages for the reCamera</a> to understand what I'm working with. Here's the actual hardware:</p>
 
             <div class="img-block">
-                <img src="screenshots/recamera_hardware.png" alt="reCamera hardware - the actual device and the bare PCB">
+                <img src="../screenshots/recamera_hardware.png" alt="reCamera hardware - the actual device and the bare PCB">
                 <div class="img-caption">The reCamera — compact form factor with built-in AI processor. Left: assembled unit, Right: bare PCB (source: Seeed Wiki)</div>
             </div>
 
@@ -393,7 +393,7 @@
             <p>Once connected (either via USB at 192.168.42.1 or over Wi-Fi), the reCamera has a web dashboard where you can see the live AI detection. Here's what the interface looks like:</p>
 
             <div class="img-block">
-                <img src="screenshots/recamera_web_interface.png" alt="reCamera web interface showing YOLO detection preview with confidence slider">
+                <img src="../screenshots/recamera_web_interface.png" alt="reCamera web interface showing YOLO detection preview with confidence slider">
                 <div class="img-caption">reCamera web dashboard at 192.168.42.1 — shows live preview with YOLO11n Detection model, IoU and Confidence sliders (source: Seeed Wiki)</div>
             </div>
 
@@ -411,7 +411,7 @@
             <p>Here's the big picture of what I designed. The data flows from left to right: camera → edge processing → message broker → automation engine → real-world action.</p>
 
             <div class="img-block">
-                <img src="screenshots/vision_ai_architecture.png" alt="Complete system architecture diagram">
+                <img src="../screenshots/vision_ai_architecture.png" alt="Complete system architecture diagram">
                 <div class="img-caption">Full system architecture — reCamera → Node-RED → MQTT → Home Assistant → HVAC / Lights / Telegram</div>
             </div>
 
@@ -446,14 +446,14 @@
             <p>The reCamera comes with Node-RED already running at port 1880. When you open it, you get the full flow editor with SSCMA nodes already available. Here's what the default workspace looks like:</p>
 
             <div class="img-block">
-                <img src="screenshots/recamera_nodered_ha_flow.png" alt="Node-RED flow editor on the reCamera showing SSCMA nodes and processing pipeline">
+                <img src="../screenshots/recamera_nodered_ha_flow.png" alt="Node-RED flow editor on the reCamera showing SSCMA nodes and processing pipeline">
                 <div class="img-caption">Node-RED flow editor on the reCamera — showing the AI processing pipeline with camera input, model nodes, and output (source: Seeed Wiki)</div>
             </div>
 
             <p>The flow has SSCMA input nodes that receive raw detections from the AI model. I added a function node that filters specifically for "person" class detections and counts them. Here's the actual function code inside the Model Info Handle node:</p>
 
             <div class="img-block">
-                <img src="screenshots/recamera_function_node.png" alt="Function node code showing person detection filtering logic">
+                <img src="../screenshots/recamera_function_node.png" alt="Function node code showing person detection filtering logic">
                 <div class="img-caption">Inside the function node — JavaScript code that handles model selection and object counting (source: Seeed Wiki)</div>
             </div>
 
@@ -515,14 +515,14 @@ msg.topic = <span class="ys">"recamera/office/occupancy"</span>;
             <p>I explored the HA demo environment (as provided in the training — page 29) to understand the dashboard capabilities. Here's the main overview showing how HA organizes devices across rooms:</p>
 
             <div class="img-block">
-                <img src="screenshots/ha_dashboard_overview.png" alt="Home Assistant demo dashboard showing devices, climate controls, energy metrics">
+                <img src="../screenshots/ha_dashboard_overview.png" alt="Home Assistant demo dashboard showing devices, climate controls, energy metrics">
                 <div class="img-caption">HA demo dashboard — devices organized by room (Living room, Kitchen, etc.) with climate controls, energy cards, and sensor readings all in one view</div>
             </div>
 
             <p>Notice the <strong>Climate section</strong> at the bottom-left — it shows "Downstairs" and "Upstairs" thermostats with current temperature and setpoint controls. This is exactly the kind of interface our office HVAC system would use. Let me click into one of those thermostats:</p>
 
             <div class="img-block">
-                <img src="screenshots/ha_climate_thermostat.png" alt="HA thermostat detail showing temperature dial, mode selector, and preset options">
+                <img src="../screenshots/ha_climate_thermostat.png" alt="HA thermostat detail showing temperature dial, mode selector, and preset options">
                 <div class="img-caption">Climate entity detail — temperature dial at 21°C (Preheating mode), with Mode and Preset selectors. Our automation would control this entity programmatically based on person count.</div>
             </div>
 
@@ -532,14 +532,14 @@ msg.topic = <span class="ys">"recamera/office/occupancy"</span>;
             <p>The Energy dashboard is what makes the ROI argument real. Here's what HA's built-in energy tracking looks like:</p>
 
             <div class="img-block">
-                <img src="screenshots/ha_energy_dashboard.png" alt="HA energy dashboard showing solar, grid, battery distribution and hourly electricity usage">
+                <img src="../screenshots/ha_energy_dashboard.png" alt="HA energy dashboard showing solar, grid, battery distribution and hourly electricity usage">
                 <div class="img-caption">HA energy dashboard — energy distribution (Solar → Grid → Home), sources breakdown, power graph over time, and hourly electricity usage bars. This is what replaces the "energy black box" from M1.</div>
             </div>
 
             <p>And here's another view showing the energy distribution card with a floor plan — this is from a different demo but shows how you can visualize energy flow in context:</p>
 
             <div class="img-block">
-                <img src="screenshots/ha_energy_distribution.png" alt="HA ARS Home demo showing energy distribution card, lights, security, and floor plan">
+                <img src="../screenshots/ha_energy_distribution.png" alt="HA ARS Home demo showing energy distribution card, lights, security, and floor plan">
                 <div class="img-caption">ARS Home demo — energy distribution card, light controls, security panel, and interactive floor plan with temperature overlay. Shows the kind of polished dashboard you can build with HA.</div>
             </div>
 
@@ -547,7 +547,7 @@ msg.topic = <span class="ys">"recamera/office/occupancy"</span>;
             <p>And here's the coolest part — when the reCamera publishes occupancy data via MQTT, it shows up as a sensor entity right in the HA dashboard. The Seeed Wiki shows exactly what this looks like:</p>
 
             <div class="img-block">
-                <img src="screenshots/recamera_ha_dashboard.png" alt="Home Assistant dark mode showing reCamera sensor entities with person count">
+                <img src="../screenshots/recamera_ha_dashboard.png" alt="Home Assistant dark mode showing reCamera sensor entities with person count">
                 <div class="img-caption">reCamera data in Home Assistant — "Current People number: 1" showing as both a helper entity and an MQTT sensor. This is the real integration working. (source: Seeed Wiki)</div>
             </div>
 
