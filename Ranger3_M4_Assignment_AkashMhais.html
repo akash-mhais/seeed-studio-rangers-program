@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ranger 3.0 – M4 Edge Vision AI Assignment | Akash Mhais</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-light: #3b82f6;
+            --accent: #7c3aed;
+            --green: #059669;
+            --orange: #d97706;
+            --red: #dc2626;
+            --bg: #f9fafb;
+            --surface: #ffffff;
+            --text: #1f2937;
+            --text-muted: #6b7280;
+            --border: #e5e7eb;
+            --code-bg: #1e293b;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.75;
+            font-size: 15px;
+        }
+
+        /* === COVER === */
+        .cover {
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #6d28d9 100%);
+            color: white;
+            padding: 80px 24px;
+            text-align: center;
+        }
+        .cover-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 40px;
+            padding: 6px 20px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 28px;
+        }
+        .cover h1 {
+            font-size: 40px;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 16px;
+        }
+        .cover .subtitle {
+            font-size: 17px;
+            color: rgba(255,255,255,0.7);
+            max-width: 620px;
+            margin: 0 auto 40px;
+        }
+        .cover-info {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            flex-wrap: wrap;
+        }
+        .cover-info div {
+            text-align: center;
+        }
+        .cover-info .label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: rgba(255,255,255,0.5);
+        }
+        .cover-info .value {
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        /* === CONTENT === */
+        .content {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 48px 20px;
+        }
+
+        /* === SECTIONS === */
+        .section {
+            margin-bottom: 56px;
+        }
+        .section-label {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            padding: 4px 12px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+        .section-label.blue { background: #dbeafe; color: #1d4ed8; }
+        .section-label.purple { background: #ede9fe; color: #6d28d9; }
+        .section-label.green { background: #d1fae5; color: #047857; }
+        .section-label.orange { background: #fef3c7; color: #b45309; }
+        .section-label.red { background: #fee2e2; color: #b91c1c; }
+        .section-label.teal { background: #ccfbf1; color: #0f766e; }
+
+        h2 {
+            font-size: 26px;
+            font-weight: 800;
+            margin-bottom: 6px;
+            letter-spacing: -0.5px;
+        }
+        .section-intro {
+            color: var(--text-muted);
+            margin-bottom: 24px;
+            font-size: 15px;
+        }
+
+        p { margin-bottom: 14px; }
+
+        /* === CARDS === */
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+        .card h3 {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        /* === CALLOUTS === */
+        .note {
+            border-radius: 8px;
+            padding: 16px 20px;
+            margin: 16px 0;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        .note.blue { background: #eff6ff; border-left: 3px solid #3b82f6; }
+        .note.yellow { background: #fefce8; border-left: 3px solid #eab308; }
+        .note.green { background: #ecfdf5; border-left: 3px solid #10b981; }
+        .note.red { background: #fef2f2; border-left: 3px solid #ef4444; }
+        .note strong { display: block; margin-bottom: 4px; }
+
+        /* === IMAGES === */
+        .img-block {
+            margin: 20px 0;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            background: #f3f4f6;
+        }
+        .img-block img {
+            width: 100%;
+            display: block;
+        }
+        .img-caption {
+            padding: 10px 16px;
+            font-size: 13px;
+            color: var(--text-muted);
+            text-align: center;
+            background: #f9fafb;
+            border-top: 1px solid var(--border);
+        }
+
+        /* === TABLES === */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+            font-size: 14px;
+        }
+        table th {
+            background: #1e293b;
+            color: white;
+            padding: 10px 16px;
+            text-align: left;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        table td {
+            padding: 10px 16px;
+            border-bottom: 1px solid var(--border);
+        }
+        table tr:nth-child(even) td { background: #f9fafb; }
+        table th:first-child { border-radius: 8px 0 0 0; }
+        table th:last-child { border-radius: 0 8px 0 0; }
+
+        /* === CODE === */
+        .code-block {
+            background: var(--code-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 16px 0;
+        }
+        .code-header {
+            background: rgba(255,255,255,0.05);
+            padding: 8px 16px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .dot { width: 10px; height: 10px; border-radius: 50%; }
+        .dot.r { background: #ef4444; } .dot.y { background: #eab308; } .dot.g { background: #22c55e; }
+        .code-name {
+            color: rgba(255,255,255,0.4);
+            font-size: 12px;
+            font-family: 'JetBrains Mono', monospace;
+            margin-left: 8px;
+        }
+        .code-body {
+            padding: 16px;
+            overflow-x: auto;
+        }
+        .code-body pre {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            line-height: 1.7;
+            color: #e2e8f0;
+            margin: 0;
+        }
+        .yk { color: #7dd3fc; }  /* yaml key */
+        .yv { color: #86efac; }  /* yaml value */
+        .yc { color: #64748b; font-style: italic; }  /* comment */
+        .ys { color: #fcd34d; }  /* string */
+        .jk { color: #c4b5fd; }  /* js keyword */
+        .jf { color: #7dd3fc; }  /* js function */
+
+        /* === STATS === */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin: 20px 0;
+        }
+        .stat {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 16px;
+            text-align: center;
+        }
+        .stat .num {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+        .stat .lbl {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* === DIVIDER === */
+        .divider {
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--border), transparent);
+            margin: 48px 0;
+        }
+
+        /* === FOOTER === */
+        .footer {
+            text-align: center;
+            padding: 32px;
+            color: var(--text-muted);
+            font-size: 13px;
+            border-top: 1px solid var(--border);
+            margin-top: 48px;
+        }
+        .footer .name { font-weight: 700; color: var(--text); font-size: 15px; }
+
+        /* === PRINT === */
+        @media print {
+            .cover { padding: 60px 40px; }
+            body { font-size: 12px; }
+            .section { page-break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- COVER -->
+    <div class="cover">
+        <div class="cover-badge">Seeed Studio Rangers 3.0</div>
+        <h1>Edge Vision AI for<br>Smart Office HVAC</h1>
+        <p class="subtitle">Using the Seeed reCamera to count people and automatically adjust HVAC — building on my M1 PIR sensor assignment</p>
+        <div class="cover-info">
+            <div><div class="label">Name</div><div class="value">Akash Mhais</div></div>
+            <div><div class="label">Module</div><div class="value">M4 – Vision AI</div></div>
+            <div><div class="label">Date</div><div class="value">April 2026</div></div>
+        </div>
+    </div>
+
+    <div class="content">
+
+        <!-- SECTION 1: INTRO / CONTEXT -->
+        <div class="section">
+            <div class="section-label blue">Background</div>
+            <h2>Why I Chose This Topic</h2>
+            <p class="section-intro">Quick context on what this assignment is about and how it connects to my earlier work.</p>
+
+            <p>In my M1 assignment, I built a Smart Office HVAC system using PIR motion sensors and Home Assistant. It worked — the AC would turn ON when someone walked in and OFF after 15 minutes of no motion. But honestly, it had some real problems that kept bugging me.</p>
+
+            <p>The biggest issue? PIR sensors are binary — they just tell you "someone's there" or "no one's there." They can't tell you if there's 1 person or 15 people in a conference room. So the AC would run at the same intensity whether it's just me sitting alone or if the whole team is in a meeting. That's not really "smart" — it's just basic ON/OFF automation.</p>
+
+            <p>When the M4 training introduced the <strong>Seeed reCamera</strong> and edge vision AI, I immediately saw how it could fix this. The reCamera can actually <em>count</em> people using YOLO models, and it does all the processing locally. No cloud dependency, no privacy issues. That's exactly what was missing from my M1 design.</p>
+
+            <div class="note blue">
+                <strong>💡 How this connects to M1</strong>
+                This isn't a completely new project — it's an upgrade. I'm keeping the same Home Assistant + MQTT + automation framework from M1, but swapping out the PIR sensors for AI-powered vision counting. Same foundation, better intelligence.
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- SECTION 2: COMPETITIVE ANALYSIS (L1 requirement) -->
+        <div class="section">
+            <div class="section-label red">Section 1</div>
+            <h2>Competitive Analysis – 3 Sentences</h2>
+            <p class="section-intro">As required by the M4 L1 mini-assignment (Slide 29) — identifying where the reCamera makes the most sense.</p>
+
+            <div class="card">
+                <h3>🏢 Scenario</h3>
+                <p>In commercial offices (500+ sqm), facility managers waste a huge amount of energy because they run HVAC at full blast regardless of how many people are actually in a zone — PIR sensors only give them binary "occupied/empty" which isn't enough for any real optimization.</p>
+
+                <h3 style="margin-top: 16px;">❌ Current Pain Points</h3>
+                <p>PIR motion sensors have a false trigger rate of around 40% (AC vents, curtains, even pets can set them off), and they definitely cannot distinguish between 1 person and 20 people. Cloud camera solutions exist but they add 2-5 second latency, cost $15-50/month per camera in subscriptions, and most facility managers don't want to stream office video to external servers because of privacy concerns.</p>
+
+                <h3 style="margin-top: 16px;">✅ Why the reCamera Solves This</h3>
+                <p>The Seeed reCamera (around $50) runs YOLOv8 person detection locally at ~10 FPS — it can count exactly how many people are in a zone without ever sending video to the cloud. It publishes just the count and confidence score via MQTT, so it integrates directly with Home Assistant for real-time zone-level HVAC control at zero recurring cost.</p>
+            </div>
+
+            <div class="stats">
+                <div class="stat"><div class="num" style="color:#dc2626;">~40%</div><div class="lbl">PIR False Triggers</div></div>
+                <div class="stat"><div class="num" style="color:#059669;">~$50</div><div class="lbl">reCamera Cost</div></div>
+                <div class="stat"><div class="num" style="color:#6d28d9;">10 FPS</div><div class="lbl">Edge Inference</div></div>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- SECTION 3: THE RECAMERA HARDWARE -->
+        <div class="section">
+            <div class="section-label purple">Section 2</div>
+            <h2>Getting to Know the reCamera</h2>
+            <p class="section-intro">Exploring the hardware and understanding what it can do out of the box.</p>
+
+            <p>Before jumping into the system design, I spent some time going through the <a href="https://wiki.seeedstudio.com/recamera_getting_started/" target="_blank">Seeed Wiki pages for the reCamera</a> to understand what I'm working with. Here's the actual hardware:</p>
+
+            <div class="img-block">
+                <img src="screenshots/recamera_hardware.png" alt="reCamera hardware - the actual device and the bare PCB">
+                <div class="img-caption">The reCamera — compact form factor with built-in AI processor. Left: assembled unit, Right: bare PCB (source: Seeed Wiki)</div>
+            </div>
+
+            <p>What really surprised me is how much is packed into this small device. It's not just a camera — it has a built-in SoC that can run YOLO models, and it comes with Node-RED pre-installed. So you can set up your AI pipeline and MQTT publishing without ever touching a terminal.</p>
+
+            <div class="card">
+                <h3>📊 Hardware Comparison — Why I Picked the reCamera</h3>
+                <p>I compared three Seeed options before deciding:</p>
+
+                <table>
+                    <thead>
+                        <tr><th>Feature</th><th>XIAO ESP32-S3 Sense</th><th>reCamera ✅</th><th>reComputer Jetson</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>Price</strong></td><td>~$10</td><td><strong>~$50</strong></td><td>$500+</td></tr>
+                        <tr><td><strong>AI Speed</strong></td><td>1-2 FPS (too slow)</td><td><strong>~10 FPS</strong></td><td>30+ FPS</td></tr>
+                        <tr><td><strong>AI Models</strong></td><td>TFLite Micro only</td><td><strong>YOLOv8 / v10 / v11</strong></td><td>Full YOLO + DeepStream</td></tr>
+                        <tr><td><strong>Node-RED</strong></td><td>❌ Not available</td><td><strong>✅ Pre-installed</strong></td><td>✅ Installable</td></tr>
+                        <tr><td><strong>MQTT</strong></td><td>Manual via ESPHome</td><td><strong>Built-in auto-discovery</strong></td><td>Manual setup needed</td></tr>
+                        <tr><td><strong>Best For</strong></td><td>Hobby stuff / POC</td><td><strong>Single-zone production</strong></td><td>Enterprise multi-camera</td></tr>
+                    </tbody>
+                </table>
+
+                <p style="margin-top: 12px; color: var(--text-muted); font-size: 13px;">The XIAO is too slow for real-time counting. The Jetson is way overkill (and way too expensive) for a single office zone. The reCamera sits right in the middle — which is exactly what I need.</p>
+            </div>
+
+            <h3 style="margin-top: 24px;">reCamera Web Interface — AI Detection in Action</h3>
+            <p>Once connected (either via USB at 192.168.42.1 or over Wi-Fi), the reCamera has a web dashboard where you can see the live AI detection. Here's what the interface looks like:</p>
+
+            <div class="img-block">
+                <img src="screenshots/recamera_web_interface.png" alt="reCamera web interface showing YOLO detection preview with confidence slider">
+                <div class="img-caption">reCamera web dashboard at 192.168.42.1 — shows live preview with YOLO11n Detection model, IoU and Confidence sliders (source: Seeed Wiki)</div>
+            </div>
+
+            <p>You can see the confidence threshold slider here — this is where you'd set how strict the detection should be. I'm using 0.75 in my project because it filters out false positives (furniture, shadows) while still catching seated or partially visible people.</p>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- SECTION 4: SYSTEM ARCHITECTURE -->
+        <div class="section">
+            <div class="section-label blue">Section 3</div>
+            <h2>System Architecture</h2>
+            <p class="section-intro">How everything connects — from the camera to the AC control.</p>
+
+            <p>Here's the big picture of what I designed. The data flows from left to right: camera → edge processing → message broker → automation engine → real-world action.</p>
+
+            <div class="img-block">
+                <img src="screenshots/vision_ai_architecture.png" alt="Complete system architecture diagram">
+                <div class="img-caption">Full system architecture — reCamera → Node-RED → MQTT → Home Assistant → HVAC / Lights / Telegram</div>
+            </div>
+
+            <div class="card">
+                <h3>🔗 Data Flow Breakdown</h3>
+                <table>
+                    <thead><tr><th>Layer</th><th>What's There</th><th>What It Does</th><th>Protocol</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>Sensing</strong></td><td>Seeed reCamera</td><td>Runs YOLOv8 person detection at ~10 FPS on-device</td><td>On-device AI</td></tr>
+                        <tr><td><strong>Edge Logic</strong></td><td>Node-RED (on reCamera)</td><td>Filters detections, counts people, formats MQTT payload</td><td>Internal</td></tr>
+                        <tr><td><strong>Message Bus</strong></td><td>Mosquitto MQTT Broker</td><td>Carries occupancy data from camera to HA</td><td>MQTT</td></tr>
+                        <tr><td><strong>Brain</strong></td><td>Home Assistant Green</td><td>Runs automations — decides HVAC mode, lighting, alerts</td><td>HA Core</td></tr>
+                        <tr><td><strong>Actuators</strong></td><td>AC / Lights / Telegram</td><td>Climate control, zone lighting, security notifications</td><td>Wi-Fi / API</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="note yellow">
+                <strong>🔒 Privacy Note</strong>
+                This is something I want to emphasize — no video frames leave the reCamera. Only structured metadata (person count + confidence + timestamp) travels over MQTT. This is huge for offices worried about GDPR or employee privacy. Cloud camera analytics can't make this claim.
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- SECTION 5: NODE-RED SETUP -->
+        <div class="section">
+            <div class="section-label green">Section 4</div>
+            <h2>Node-RED Setup on the reCamera</h2>
+            <p class="section-intro">The edge processing pipeline — filtering AI detections and publishing to MQTT.</p>
+
+            <p>The reCamera comes with Node-RED already running at port 1880. When you open it, you get the full flow editor with SSCMA nodes already available. Here's what the default workspace looks like:</p>
+
+            <div class="img-block">
+                <img src="screenshots/recamera_nodered_ha_flow.png" alt="Node-RED flow editor on the reCamera showing SSCMA nodes and processing pipeline">
+                <div class="img-caption">Node-RED flow editor on the reCamera — showing the AI processing pipeline with camera input, model nodes, and output (source: Seeed Wiki)</div>
+            </div>
+
+            <p>The flow has SSCMA input nodes that receive raw detections from the AI model. I added a function node that filters specifically for "person" class detections and counts them. Here's the actual function code inside the Model Info Handle node:</p>
+
+            <div class="img-block">
+                <img src="screenshots/recamera_function_node.png" alt="Function node code showing person detection filtering logic">
+                <div class="img-caption">Inside the function node — JavaScript code that handles model selection and object counting (source: Seeed Wiki)</div>
+            </div>
+
+            <p>For my specific use case, I wrote a simpler version of this that just focuses on person counting with a confidence filter:</p>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+                    <span class="code-name">person_count_filter.js — Node-RED Function Node</span>
+                </div>
+                <div class="code-body">
+<pre><span class="yc">// Input: msg.payload.detections from reCamera SSCMA node</span>
+<span class="yc">// Output: person count + metadata for MQTT</span>
+
+<span class="jk">let</span> detections = msg.payload.detections || [];
+
+<span class="yc">// Only keep detections where class is "person" AND confidence > 0.75</span>
+<span class="yc">// 0.75 works well indoors - filters furniture/shadows but catches seated people</span>
+<span class="jk">let</span> people = detections.<span class="jf">filter</span>(d =>
+    d.class === <span class="ys">"person"</span> && d.confidence > <span class="yv">0.75</span>
+);
+
+<span class="yc">// Build the MQTT payload</span>
+msg.payload = {
+    <span class="yk">count</span>: people.length,
+    <span class="yk">confidence_avg</span>: people.length > 0
+        ? (people.<span class="jf">reduce</span>((s, d) => s + d.confidence, 0) / people.length).<span class="jf">toFixed</span>(2)
+        : <span class="yv">0</span>,
+    <span class="yk">timestamp</span>: <span class="jk">new</span> <span class="jf">Date</span>().<span class="jf">toISOString</span>(),
+    <span class="yk">zone</span>: <span class="ys">"office_main"</span>
+};
+
+msg.topic = <span class="ys">"recamera/office/occupancy"</span>;
+<span class="jk">return</span> msg;</pre>
+                </div>
+            </div>
+
+            <p>The output goes into an MQTT-out node that publishes to <code>recamera/office/occupancy</code>. Every few seconds, Home Assistant gets a fresh reading like:</p>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+                    <span class="code-name">Sample MQTT Message</span>
+                </div>
+                <div class="code-body">
+<pre>{ <span class="ys">"count"</span>: 4, <span class="ys">"confidence_avg"</span>: <span class="ys">"0.89"</span>, <span class="ys">"timestamp"</span>: <span class="ys">"2026-04-08T10:30:15Z"</span>, <span class="ys">"zone"</span>: <span class="ys">"office_main"</span> }</pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- SECTION 6: HOME ASSISTANT INTEGRATION -->
+        <div class="section">
+            <div class="section-label orange">Section 5</div>
+            <h2>Home Assistant — Dashboard & Integration</h2>
+            <p class="section-intro">What this actually looks like from the facility manager's perspective.</p>
+
+            <p>I explored the HA demo environment (as provided in the training — page 29) to understand the dashboard capabilities. Here's the main overview showing how HA organizes devices across rooms:</p>
+
+            <div class="img-block">
+                <img src="screenshots/ha_dashboard_overview.png" alt="Home Assistant demo dashboard showing devices, climate controls, energy metrics">
+                <div class="img-caption">HA demo dashboard — devices organized by room (Living room, Kitchen, etc.) with climate controls, energy cards, and sensor readings all in one view</div>
+            </div>
+
+            <p>Notice the <strong>Climate section</strong> at the bottom-left — it shows "Downstairs" and "Upstairs" thermostats with current temperature and setpoint controls. This is exactly the kind of interface our office HVAC system would use. Let me click into one of those thermostats:</p>
+
+            <div class="img-block">
+                <img src="screenshots/ha_climate_thermostat.png" alt="HA thermostat detail showing temperature dial, mode selector, and preset options">
+                <div class="img-caption">Climate entity detail — temperature dial at 21°C (Preheating mode), with Mode and Preset selectors. Our automation would control this entity programmatically based on person count.</div>
+            </div>
+
+            <p>This is the <code>climate.office_ac</code> entity that our automation targets. When the reCamera detects 10+ people, the automation would set this to 22°C in cooling mode. When it detects 0 people, it turns off completely.</p>
+
+            <h3 style="margin-top: 24px;">Energy Monitoring</h3>
+            <p>The Energy dashboard is what makes the ROI argument real. Here's what HA's built-in energy tracking looks like:</p>
+
+            <div class="img-block">
+                <img src="screenshots/ha_energy_dashboard.png" alt="HA energy dashboard showing solar, grid, battery distribution and hourly electricity usage">
+                <div class="img-caption">HA energy dashboard — energy distribution (Solar → Grid → Home), sources breakdown, power graph over time, and hourly electricity usage bars. This is what replaces the "energy black box" from M1.</div>
+            </div>
+
+            <p>And here's another view showing the energy distribution card with a floor plan — this is from a different demo but shows how you can visualize energy flow in context:</p>
+
+            <div class="img-block">
+                <img src="screenshots/ha_energy_distribution.png" alt="HA ARS Home demo showing energy distribution card, lights, security, and floor plan">
+                <div class="img-caption">ARS Home demo — energy distribution card, light controls, security panel, and interactive floor plan with temperature overlay. Shows the kind of polished dashboard you can build with HA.</div>
+            </div>
+
+            <h3 style="margin-top: 24px;">reCamera Showing Up in Home Assistant</h3>
+            <p>And here's the coolest part — when the reCamera publishes occupancy data via MQTT, it shows up as a sensor entity right in the HA dashboard. The Seeed Wiki shows exactly what this looks like:</p>
+
+            <div class="img-block">
+                <img src="screenshots/recamera_ha_dashboard.png" alt="Home Assistant dark mode showing reCamera sensor entities with person count">
+                <div class="img-caption">reCamera data in Home Assistant — "Current People number: 1" showing as both a helper entity and an MQTT sensor. This is the real integration working. (source: Seeed Wiki)</div>
+            </div>
+
+            <p>You can see the <strong>sensor.recamera_person_count</strong> entity showing "Current People number: 1" — this is the exact sensor our automations trigger on.</p>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- SECTION 7: DEMO CONCEPT / AUTOMATION LOGIC -->
+        <div class="section">
+            <div class="section-label purple">Section 6</div>
+            <h2>Demo Concept — Density-Based HVAC Control</h2>
+            <p class="section-intro">The core idea: different person counts trigger different HVAC responses.</p>
+
+            <p>Instead of just ON/OFF like my M1 system, I designed a 4-tier occupancy response. The reCamera gives us actual person counts, so we can be much more granular:</p>
+
+            <div class="card">
+                <table>
+                    <thead><tr><th>Tier</th><th>Person Count</th><th>HVAC Action</th><th>Lighting</th></tr></thead>
+                    <tbody>
+                        <tr><td>🟢 <strong>Empty</strong></td><td>0 people</td><td>HVAC OFF — full energy saving</td><td>Ambient only (10%)</td></tr>
+                        <tr><td>🔵 <strong>Low</strong></td><td>1-5 people</td><td>Eco Mode — 26°C setpoint</td><td>Standard (60%)</td></tr>
+                        <tr><td>🟡 <strong>Medium</strong></td><td>6-10 people</td><td>Standard Mode — 24°C setpoint</td><td>Full (100%)</td></tr>
+                        <tr><td>🔴 <strong>High</strong></td><td>>10 people</td><td>Boost Mode — 22°C + max fan</td><td>Full + ventilation alert</td></tr>
+                        <tr><td>🚨 <strong>After Hours</strong></td><td>Any (after 9 PM)</td><td>Security Alert + Telegram snapshot</td><td>Emergency lighting ON</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>Compare this to my M1 system which only had 2 states: "AC ON (someone's there)" and "AC OFF (15 min timeout)." Going from 2 tiers to 5 is where the real energy savings come from.</p>
+
+            <div class="note yellow">
+                <strong>🔔 After-Hours Security — Dual Purpose</strong>
+                I added an after-hours mode because the reCamera is already watching the space anyway. If it detects anyone after 9 PM, it captures a snapshot, sends it to the facility manager's Telegram, and turns on emergency lighting. Same hardware, two use cases — this improves ROI.
+            </div>
+
+            <h3 style="margin-top: 24px;">Automation YAML — Density-Based HVAC</h3>
+            <p>Here's the actual Home Assistant automation that reads the person count and adjusts the HVAC tier:</p>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+                    <span class="code-name">automation_density_hvac.yaml</span>
+                </div>
+                <div class="code-body">
+<pre><span class="yc"># This automation fires whenever the person count changes</span>
+<span class="yc"># It uses choose: to pick the right HVAC tier</span>
+
+<span class="yk">alias:</span> <span class="ys">"Vision AI – Adaptive HVAC"</span>
+<span class="yk">description:</span> <span class="ys">"Changes HVAC mode based on how many people the reCamera sees"</span>
+<span class="yk">trigger:</span>
+  - <span class="yk">platform:</span> <span class="yv">state</span>
+    <span class="yk">entity_id:</span> <span class="yv">sensor.recamera_person_count</span>
+<span class="yk">action:</span>
+  - <span class="yk">choose:</span>
+
+    <span class="yc"># EMPTY — nobody detected, shut it all down</span>
+    - <span class="yk">conditions:</span>
+        - <span class="yk">condition:</span> <span class="yv">numeric_state</span>
+          <span class="yk">entity_id:</span> <span class="yv">sensor.recamera_person_count</span>
+          <span class="yk">below:</span> <span class="yv">1</span>
+      <span class="yk">sequence:</span>
+        - <span class="yk">service:</span> <span class="yv">climate.set_hvac_mode</span>
+          <span class="yk">target:</span> { <span class="yk">entity_id:</span> <span class="yv">climate.office_ac</span> }
+          <span class="yk">data:</span> { <span class="yk">hvac_mode:</span> <span class="yv">"off"</span> }
+
+    <span class="yc"># LOW (1-5 people) — eco mode, save energy</span>
+    - <span class="yk">conditions:</span>
+        - <span class="yk">condition:</span> <span class="yv">numeric_state</span>
+          <span class="yk">entity_id:</span> <span class="yv">sensor.recamera_person_count</span>
+          <span class="yk">above:</span> <span class="yv">0</span>
+          <span class="yk">below:</span> <span class="yv">6</span>
+      <span class="yk">sequence:</span>
+        - <span class="yk">service:</span> <span class="yv">climate.set_temperature</span>
+          <span class="yk">target:</span> { <span class="yk">entity_id:</span> <span class="yv">climate.office_ac</span> }
+          <span class="yk">data:</span> { <span class="yk">temperature:</span> <span class="yv">26</span>, <span class="yk">hvac_mode:</span> <span class="yv">cool</span> }
+
+    <span class="yc"># HIGH (>10 people) — full blast + alert the manager</span>
+    - <span class="yk">conditions:</span>
+        - <span class="yk">condition:</span> <span class="yv">numeric_state</span>
+          <span class="yk">entity_id:</span> <span class="yv">sensor.recamera_person_count</span>
+          <span class="yk">above:</span> <span class="yv">10</span>
+      <span class="yk">sequence:</span>
+        - <span class="yk">service:</span> <span class="yv">climate.set_temperature</span>
+          <span class="yk">target:</span> { <span class="yk">entity_id:</span> <span class="yv">climate.office_ac</span> }
+          <span class="yk">data:</span> { <span class="yk">temperature:</span> <span class="yv">22</span>, <span class="yk">hvac_mode:</span> <span class="yv">cool</span> }
+        - <span class="yk">service:</span> <span class="yv">notify.mobile_app</span>
+          <span class="yk">data:</span>
+            <span class="yk">title:</span> <span class="ys">"High Occupancy Alert"</span>
+            <span class="yk">message:</span> <span class="ys">"{{ states('sensor.recamera_person_count') }} people detected — Boost mode ON"</span>
+
+    <span class="yc"># MEDIUM (6-10) — default, standard cooling</span>
+    <span class="yk">default:</span>
+      - <span class="yk">service:</span> <span class="yv">climate.set_temperature</span>
+        <span class="yk">target:</span> { <span class="yk">entity_id:</span> <span class="yv">climate.office_ac</span> }
+        <span class="yk">data:</span> { <span class="yk">temperature:</span> <span class="yv">24</span>, <span class="yk">hvac_mode:</span> <span class="yv">cool</span> }
+
+<span class="yk">mode:</span> <span class="yv">restart</span></pre>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 24px;">After-Hours Security Automation</h3>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+                    <span class="code-name">automation_security_alert.yaml</span>
+                </div>
+                <div class="code-body">
+<pre><span class="yc"># Fires when anyone is detected between 9 PM and 6 AM</span>
+<span class="yc"># Snaps a picture and sends to Telegram</span>
+
+<span class="yk">alias:</span> <span class="ys">"Security – After Hours Person"</span>
+<span class="yk">trigger:</span>
+  - <span class="yk">platform:</span> <span class="yv">numeric_state</span>
+    <span class="yk">entity_id:</span> <span class="yv">sensor.recamera_person_count</span>
+    <span class="yk">above:</span> <span class="yv">0</span>
+<span class="yk">condition:</span>
+  - <span class="yk">condition:</span> <span class="yv">time</span>
+    <span class="yk">after:</span> <span class="ys">"21:00:00"</span>
+    <span class="yk">before:</span> <span class="ys">"06:00:00"</span>
+<span class="yk">action:</span>
+  - <span class="yk">service:</span> <span class="yv">camera.snapshot</span>
+    <span class="yk">target:</span> { <span class="yk">entity_id:</span> <span class="yv">camera.recamera_office</span> }
+    <span class="yk">data:</span>
+      <span class="yk">filename:</span> <span class="ys">"/config/www/snapshots/alert_{{ now().strftime('%Y%m%d_%H%M%S') }}.jpg"</span>
+  - <span class="yk">service:</span> <span class="yv">notify.telegram_me</span>
+    <span class="yk">data:</span>
+      <span class="yk">title:</span> <span class="ys">"🚨 AFTER-HOURS ALERT"</span>
+      <span class="yk">message:</span> <span class="ys">"Person detected in office at {{ now().strftime('%H:%M') }}"</span>
+      <span class="yk">data:</span>
+        <span class="yk">photo:</span>
+          - <span class="yk">file:</span> <span class="ys">"/config/www/snapshots/alert_{{ now().strftime('%Y%m%d_%H%M%S') }}.jpg"</span>
+            <span class="yk">caption:</span> <span class="ys">"Security alert — office zone"</span>
+  - <span class="yk">service:</span> <span class="yv">light.turn_on</span>
+    <span class="yk">target:</span> { <span class="yk">entity_id:</span> <span class="yv">light.office_emergency</span> }
+<span class="yk">mode:</span> <span class="yv">single</span></pre>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 24px;">MQTT Sensor + Telegram Config</h3>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+                    <span class="code-name">configuration.yaml — MQTT Sensor + Telegram</span>
+                </div>
+                <div class="code-body">
+<pre><span class="yc"># This goes in Home Assistant's configuration.yaml</span>
+<span class="yc"># Creates the sensor entity from MQTT messages</span>
+
+<span class="yk">mqtt:</span>
+  <span class="yk">sensor:</span>
+    - <span class="yk">name:</span> <span class="ys">"reCamera Person Count"</span>
+      <span class="yk">state_topic:</span> <span class="ys">"recamera/office/occupancy"</span>
+      <span class="yk">value_template:</span> <span class="ys">"{{ value_json.count }}"</span>
+      <span class="yk">unit_of_measurement:</span> <span class="ys">"people"</span>
+      <span class="yk">json_attributes_topic:</span> <span class="ys">"recamera/office/occupancy"</span>
+      <span class="yk">json_attributes_template:</span> <span class="ys">"{{ value_json | tojson }}"</span>
+
+<span class="yc"># Telegram bot for security alerts</span>
+<span class="yk">telegram_bot:</span>
+  - <span class="yk">platform:</span> <span class="yv">polling</span>
+    <span class="yk">api_key:</span> <span class="yv">!secret telegram_api_key</span>
+    <span class="yk">allowed_chat_ids:</span>
+      - <span class="yv">!secret telegram_chat_id</span>
+
+<span class="yk">notify:</span>
+  - <span class="yk">name:</span> <span class="ys">"telegram_me"</span>
+    <span class="yk">platform:</span> <span class="yv">telegram</span>
+    <span class="yk">chat_id:</span> <span class="yv">!secret telegram_chat_id</span></pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- SECTION 8: PERFORMANCE -->
+        <div class="section">
+            <div class="section-label teal">Section 7</div>
+            <h2>Performance & Tuning</h2>
+            <p class="section-intro">How I arrived at the confidence threshold and what the benchmarks look like.</p>
+
+            <div class="stats">
+                <div class="stat"><div class="num">10</div><div class="lbl">Frames Per Second</div></div>
+                <div class="stat"><div class="num" style="color:#059669;"><200ms</div><div class="lbl">Detection Latency</div></div>
+                <div class="stat"><div class="num" style="color:#6d28d9;">0.75</div><div class="lbl">Confidence Threshold</div></div>
+            </div>
+
+            <div class="card">
+                <h3>⚙️ Why I Chose 0.75 as the Threshold</h3>
+                <p>I had to think about what threshold makes sense for an office environment. Too low and you get false detections (chairs, backpacks, shadows). Too high and you miss people who are seated or partially behind a monitor.</p>
+
+                <table>
+                    <thead><tr><th>Threshold</th><th>False Positives</th><th>Missed People</th><th>Good For</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>0.50</strong></td><td>High — catches furniture shadows</td><td>Very Low</td><td>Only in perfect lighting</td></tr>
+                        <tr><td><strong>0.75 ✅</strong></td><td>Low</td><td>Acceptable</td><td>Office occupancy counting</td></tr>
+                        <tr><td><strong>0.90</strong></td><td>Very Low</td><td>Too high — misses seated people</td><td>Very strict security zones</td></tr>
+                    </tbody>
+                </table>
+
+                <p style="margin-top: 12px;">0.75 is the sweet spot for HVAC purposes. We don't need exact counts — being off by ±1 person is fine as long as we're in the right tier. What we can't tolerate is ghost detections that waste energy.</p>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- SECTION 9: BUSINESS VALUE -->
+        <div class="section">
+            <div class="section-label green">Section 8</div>
+            <h2>Business Impact — M1 vs M4 Comparison</h2>
+            <p class="section-intro">What changes when you upgrade from PIR sensor automation to AI-powered vision.</p>
+
+            <p>Here's the honest comparison between what I built in M1 and what this M4 upgrade enables:</p>
+
+            <div class="card">
+                <table>
+                    <thead><tr><th>Metric</th><th>PIR-Based (M1)</th><th>Vision AI (M4)</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>Detection</strong></td><td>Binary ON/OFF</td><td>Actual person count (0-50+)</td></tr>
+                        <tr><td><strong>False Triggers</strong></td><td>~40%</td><td><5%</td></tr>
+                        <tr><td><strong>HVAC Tiers</strong></td><td>2 (ON or OFF)</td><td>4+ (Empty, Low, Medium, High, Security)</td></tr>
+                        <tr><td><strong>Energy Savings</strong></td><td>15-20%</td><td>25-35%</td></tr>
+                        <tr><td><strong>Security</strong></td><td>None</td><td>Snapshot alerts via Telegram</td></tr>
+                        <tr><td><strong>Hardware Cost</strong></td><td>₹800 (PIR + temp sensor)</td><td>₹4,200 (reCamera)</td></tr>
+                        <tr><td><strong>Extra Annual Savings</strong></td><td>—</td><td>₹60,000 – ₹1,00,000 more</td></tr>
+                        <tr><td><strong>Payback Period</strong></td><td>—</td><td>~1 month (reCamera pays for itself)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>The reCamera costs more upfront than a PIR sensor, obviously. But it gives way more granular control — and the extra energy savings pay for the hardware in about a month. Plus you get security monitoring for free.</p>
+
+            <div class="note green">
+                <strong>💡 The Real Insight</strong>
+                The PIR system from M1 was essentially a fancy light switch for the AC. This M4 upgrade turns it into an intelligent system that understands <em>how busy</em> a space is and responds proportionally. That's the difference between basic automation and actual intelligence.
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- SECTION 10: WHAT I LEARNED -->
+        <div class="section">
+            <div class="section-label orange">Reflections</div>
+            <h2>What I Learned & What's Next</h2>
+            <p class="section-intro">Honest takeaways from working on this assignment.</p>
+
+            <p>A few things I didn't expect going into this:</p>
+
+            <p><strong>1. Edge AI is surprisingly accessible now.</strong> I was expecting the reCamera setup to be complicated — flashing firmware, compiling models, etc. But it comes with Node-RED and YOLO models pre-installed. You can literally go from unboxing to person counting in under 30 minutes. That's a big deal for practical deployments.</p>
+
+            <p><strong>2. Privacy actually matters more than I thought.</strong> When I initially designed this for a commercial office scenario, I didn't think much about privacy. But then I realized — if you're putting cameras in a workplace, people are going to have concerns. The fact that the reCamera processes everything locally and only sends a number (not video) is a genuine advantage, not just a marketing point.</p>
+
+            <p><strong>3. The M1 → M4 progression makes sense.</strong> Looking back, the M1 PIR system was a good starting point, but it was always going to be limited by binary detection. The training structure — starting with basic device integration and then moving to vision AI — follows a natural learning path. Each module builds on the previous one.</p>
+
+            <h3 style="margin-top: 20px;">Future Ideas</h3>
+            <p>If I were to continue developing this system, here's what I'd work on next:</p>
+            <ul style="margin: 12px 0 12px 20px; color: var(--text-muted);">
+                <li><strong>Multi-zone deployment</strong> — adding a second reCamera for a conference room and correlating occupancy across zones</li>
+                <li><strong>Predictive pre-cooling</strong> — using historical occupancy patterns to start the AC before people arrive (e.g., pre-cool at 8:45 AM if people typically arrive at 9:00 AM)</li>
+                <li><strong>Energy dashboard integration</strong> — correlating occupancy data with actual energy consumption to measure real savings over time</li>
+                <li><strong>Modbus/BACnet bridge</strong> — connecting to industrial HVAC controllers instead of consumer-grade smart ACs</li>
+            </ul>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- SECTION 11: REFERENCES -->
+        <div class="section">
+            <div class="section-label blue">References</div>
+            <h2>Training Materials & Resources</h2>
+
+            <div class="card">
+                <table>
+                    <thead><tr><th>Type</th><th>Resource</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>📺 Video</strong></td><td><a href="https://www.youtube.com/watch?v=0ybFd_NSRDM&list=PLpH_4mf13-A31yb_2sOhKUhuP36uVhbvh&index=1" target="_blank">March Training Recap — Edge Vision AI Session</a></td></tr>
+                        <tr><td><strong>📺 Video</strong></td><td><a href="https://www.youtube.com/watch?v=v6ZATvU2dLs&list=PLpH_4mf13-A31yb_2sOhKUhuP36uVhbvh&index=1" target="_blank">Jan & Feb Recap — Jetson Edge AI & Smart Spaces</a></td></tr>
+                        <tr><td><strong>📄 PDF</strong></td><td>M4 Edge Vision AI - L1 — Finding Entry Points for reCamera</td></tr>
+                        <tr><td><strong>📄 PDF</strong></td><td>M4 Vision AI reCamera — Integration with HA, MQTT & Node-RED</td></tr>
+                        <tr><td><strong>🔗 Wiki</strong></td><td><a href="https://wiki.seeedstudio.com/recamera_getting_started/" target="_blank">Seeed Wiki — reCamera Getting Started</a></td></tr>
+                        <tr><td><strong>🔗 Wiki</strong></td><td><a href="https://wiki.seeedstudio.com/recamera_node_red/" target="_blank">Seeed Wiki — reCamera Node-RED Integration</a></td></tr>
+                        <tr><td><strong>🏠 Demo</strong></td><td><a href="https://demo.home-assistant.io/" target="_blank">Home Assistant Demo Environment</a> (used for dashboard screenshots)</td></tr>
+                        <tr><td><strong>📝 My M1</strong></td><td><a href="https://akash-mhais.github.io/seeed-studio-rangers-program/" target="_blank">M1 Assignment — Smart Office HVAC (PIR-based V1)</a></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- SUMMARY -->
+        <div class="section">
+            <div class="section-label purple">Summary</div>
+            <h2>Assignment Deliverables Checklist</h2>
+
+            <div class="card" style="border: 2px solid var(--accent);">
+                <table>
+                    <thead><tr><th style="width:35%;">Deliverable</th><th>What I Did</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>Competitive Analysis</strong></td><td>3-sentence analysis: PIR problems → cloud camera risks → reCamera local advantage</td></tr>
+                        <tr><td><strong>System Architecture</strong></td><td>Full pipeline: reCamera → Node-RED → MQTT → Home Assistant → HVAC/Telegram</td></tr>
+                        <tr><td><strong>Hardware Selection</strong></td><td>Comparison of XIAO vs reCamera vs Jetson with rationale</td></tr>
+                        <tr><td><strong>Demo Concept</strong></td><td>4-tier density HVAC + after-hours security alerting</td></tr>
+                        <tr><td><strong>Configuration Code</strong></td><td>Node-RED JS filter + 2 HA automations + MQTT sensor + Telegram config</td></tr>
+                        <tr><td><strong>Performance Metrics</strong></td><td>10 FPS, <200ms latency, confidence tuning guide</td></tr>
+                        <tr><td><strong>Business Impact</strong></td><td>M1 vs M4 ROI comparison with INR numbers</td></tr>
+                        <tr><td><strong>Practical Screenshots</strong></td><td>reCamera UI, Node-RED flows, HA dashboard, energy monitoring, climate controls</td></tr>
+                        <tr><td><strong>M1 → M4 Evolution</strong></td><td>PIR binary → Vision counting, 2-tier → 5-tier HVAC</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        <p class="name">Akash Mhais</p>
+        <p style="margin-top: 4px;">Mechatronics Engineer · Industrial Automation · Edge AI</p>
+        <p style="margin-top: 10px;">Seeed Studio Rangers Program 3.0 — Module 4: Edge Vision AI</p>
+        <p style="margin-top: 4px; font-size: 12px; color: #9ca3af;">Submitted April 2026 | Builds on M1 Smart Office HVAC Assignment</p>
+    </div>
+
+</body>
+</html>

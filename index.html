@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ranger 3.0 – L1 Assignment | Akash Mhais</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0ea5e9;
+            --primary-dark: #0284c7;
+            --accent: #8b5cf6;
+            --accent-dark: #7c3aed;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --text: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --code-bg: #1e293b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            font-size: 15px;
+        }
+
+        /* ===== COVER PAGE ===== */
+        .cover-page {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 40%, #0ea5e9 100%);
+            color: white;
+            text-align: center;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cover-page::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(ellipse at 30% 50%, rgba(139, 92, 246, 0.15) 0%, transparent 60%),
+                        radial-gradient(ellipse at 70% 80%, rgba(14, 165, 233, 0.1) 0%, transparent 50%);
+            animation: coverPulse 8s ease-in-out infinite;
+        }
+
+        @keyframes coverPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .cover-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .cover-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.12);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 50px;
+            padding: 8px 24px;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 32px;
+            color: rgba(255,255,255,0.9);
+        }
+
+        .cover-logo {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 24px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            border: 1px solid rgba(255,255,255,0.15);
+        }
+
+        .cover-title {
+            font-size: 48px;
+            font-weight: 900;
+            letter-spacing: -1.5px;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, #fff, #93c5fd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .cover-subtitle {
+            font-size: 20px;
+            font-weight: 400;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 48px;
+            max-width: 600px;
+        }
+
+        .cover-meta {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            max-width: 600px;
+        }
+
+        .cover-meta-item {
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 12px;
+            padding: 16px;
+        }
+
+        .cover-meta-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: rgba(255,255,255,0.5);
+            margin-bottom: 4px;
+        }
+
+        .cover-meta-value {
+            font-size: 15px;
+            font-weight: 600;
+            color: white;
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        .content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 60px 24px;
+        }
+
+        /* ===== SECTION HEADERS ===== */
+        .section {
+            margin-bottom: 64px;
+        }
+
+        .section-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .section-number.blue { background: #dbeafe; color: #1d4ed8; }
+        .section-number.purple { background: #ede9fe; color: #7c3aed; }
+        .section-number.green { background: #d1fae5; color: #059669; }
+        .section-number.orange { background: #ffedd5; color: #c2410c; }
+        .section-number.red { background: #fee2e2; color: #dc2626; }
+        .section-number.teal { background: #ccfbf1; color: #0d9488; }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: -0.8px;
+            margin-bottom: 8px;
+            color: var(--text);
+        }
+
+        .section-desc {
+            font-size: 16px;
+            color: var(--text-muted);
+            margin-bottom: 32px;
+            max-width: 700px;
+        }
+
+        /* ===== CARDS ===== */
+        .card {
+            background: var(--surface);
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            padding: 32px;
+            margin-bottom: 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        /* ===== PAIN POINTS ===== */
+        .pain-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .pain-item {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .pain-item .icon {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .pain-item h4 {
+            font-size: 14px;
+            font-weight: 700;
+            color: #991b1b;
+            margin-bottom: 4px;
+        }
+
+        .pain-item p {
+            font-size: 13px;
+            color: #b91c1c;
+            line-height: 1.5;
+        }
+
+        /* ===== STAT CARDS ===== */
+        .stat-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin: 24px 0;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* ===== AUTOMATION FLOW ===== */
+        .automation-flow {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            margin: 24px 0;
+        }
+
+        .flow-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            position: relative;
+        }
+
+        .flow-connector {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 40px;
+        }
+
+        .flow-dot {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 14px;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .flow-dot.trigger { background: var(--primary); }
+        .flow-dot.condition { background: var(--warning); }
+        .flow-dot.action { background: var(--success); }
+
+        .flow-line {
+            width: 2px;
+            height: 32px;
+            background: var(--border);
+        }
+
+        .flow-content {
+            background: var(--bg);
+            border-radius: 12px;
+            padding: 16px 20px;
+            flex: 1;
+            margin-bottom: 8px;
+        }
+
+        .flow-content h4 {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+        }
+
+        .flow-content h4.trigger-label { color: var(--primary); }
+        .flow-content h4.condition-label { color: var(--warning); }
+        .flow-content h4.action-label { color: var(--success); }
+
+        .flow-content p {
+            font-size: 14px;
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        /* ===== YAML CODE ===== */
+        .code-block {
+            background: var(--code-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .code-header {
+            background: rgba(255,255,255,0.06);
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .code-dot { width: 10px; height: 10px; border-radius: 50%; }
+        .code-dot.red { background: #ef4444; }
+        .code-dot.yellow { background: #f59e0b; }
+        .code-dot.green { background: #10b981; }
+
+        .code-title {
+            color: rgba(255,255,255,0.5);
+            font-size: 12px;
+            font-family: 'JetBrains Mono', monospace;
+            margin-left: 8px;
+        }
+
+        .code-body {
+            padding: 20px;
+            overflow-x: auto;
+        }
+
+        .code-body pre {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            line-height: 1.8;
+            color: #e2e8f0;
+            margin: 0;
+        }
+
+        .yaml-key { color: #7dd3fc; }
+        .yaml-value { color: #86efac; }
+        .yaml-comment { color: #64748b; font-style: italic; }
+        .yaml-string { color: #fcd34d; }
+
+        /* ===== SCREENSHOTS ===== */
+        .screenshot-container {
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            margin: 20px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .screenshot-container img {
+            width: 100%;
+            display: block;
+        }
+
+        .screenshot-caption {
+            background: var(--bg);
+            padding: 12px 16px;
+            font-size: 13px;
+            color: var(--text-muted);
+            text-align: center;
+            border-top: 1px solid var(--border);
+            font-weight: 500;
+        }
+
+        /* ===== ARCHITECTURE ===== */
+        .arch-container {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+
+        .arch-container img {
+            width: 100%;
+            display: block;
+        }
+
+        /* ===== BUSINESS VALUE ===== */
+        .value-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin: 20px 0;
+        }
+
+        .value-card {
+            border-radius: 12px;
+            padding: 24px;
+            border: 1px solid;
+        }
+
+        .value-card.savings {
+            background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+            border-color: #a7f3d0;
+        }
+
+        .value-card.visibility {
+            background: linear-gradient(135deg, #eff6ff, #dbeafe);
+            border-color: #93c5fd;
+        }
+
+        .value-card.integration {
+            background: linear-gradient(135deg, #faf5ff, #ede9fe);
+            border-color: #c4b5fd;
+        }
+
+        .value-card.reliability {
+            background: linear-gradient(135deg, #fff7ed, #ffedd5);
+            border-color: #fed7aa;
+        }
+
+        .value-card .icon {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .value-card h4 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .value-card p {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* ===== FUTURE EXTENSION ===== */
+        .future-timeline {
+            position: relative;
+            margin: 24px 0;
+            padding-left: 32px;
+        }
+
+        .future-timeline::before {
+            content: '';
+            position: absolute;
+            left: 14px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--accent), var(--primary));
+            border-radius: 1px;
+        }
+
+        .future-item {
+            position: relative;
+            margin-bottom: 28px;
+        }
+
+        .future-item::before {
+            content: '';
+            position: absolute;
+            left: -24px;
+            top: 6px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--accent);
+            border: 3px solid var(--bg);
+            box-shadow: 0 0 0 2px var(--accent);
+        }
+
+        .future-item h4 {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .future-item p {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .future-item .phase-tag {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 3px 8px;
+            border-radius: 4px;
+            margin-bottom: 6px;
+        }
+
+        .phase-tag.p1 { background: #dbeafe; color: #1d4ed8; }
+        .phase-tag.p2 { background: #ede9fe; color: #7c3aed; }
+        .phase-tag.p3 { background: #d1fae5; color: #059669; }
+
+        /* ===== ALERT/CALLOUT ===== */
+        .callout {
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin: 20px 0;
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+        }
+
+        .callout.info {
+            background: #eff6ff;
+            border-left: 4px solid #3b82f6;
+        }
+
+        .callout.warning {
+            background: #fefce8;
+            border-left: 4px solid #f59e0b;
+        }
+
+        .callout .callout-icon { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
+
+        .callout .callout-text {
+            font-size: 14px;
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .callout .callout-text strong {
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        /* ===== TABLE ===== */
+        .comparison-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            margin: 20px 0;
+        }
+
+        .comparison-table th {
+            background: var(--code-bg);
+            color: white;
+            padding: 14px 20px;
+            font-size: 13px;
+            font-weight: 600;
+            text-align: left;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .comparison-table td {
+            padding: 14px 20px;
+            font-size: 14px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .comparison-table tr:last-child td { border-bottom: none; }
+        .comparison-table tr:nth-child(even) td { background: var(--bg); }
+
+        /* ===== DIVIDER ===== */
+        .divider {
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--border), transparent);
+            margin: 48px 0;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-muted);
+            font-size: 13px;
+            border-top: 1px solid var(--border);
+            margin-top: 64px;
+        }
+
+        .footer .name {
+            font-weight: 700;
+            color: var(--text);
+            font-size: 15px;
+        }
+
+        /* ===== PRINT STYLES ===== */
+        @media print {
+            .cover-page { min-height: auto; padding: 80px 40px; }
+            body { font-size: 12px; }
+            .section { page-break-inside: avoid; }
+            .code-block { page-break-inside: avoid; }
+        }
+
+        /* ===== TAG ===== */
+        .tag {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .tag.blue { background: #dbeafe; color: #1d4ed8; }
+        .tag.green { background: #d1fae5; color: #059669; }
+        .tag.purple { background: #ede9fe; color: #7c3aed; }
+
+        /* ===== WARNING SYSTEM ===== */
+        .warning-box {
+            background: linear-gradient(135deg, #fef3c7, #fef9c3);
+            border: 1px solid #fcd34d;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 20px 0;
+        }
+
+        .warning-box h4 {
+            color: #92400e;
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .warning-box p {
+            color: #78350f;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .automation-card {
+            border: 2px solid;
+            border-radius: 16px;
+            overflow: hidden;
+            margin: 24px 0;
+        }
+
+        .automation-card.primary { border-color: #0ea5e9; }
+        .automation-card.secondary { border-color: #8b5cf6; }
+
+        .automation-header {
+            padding: 16px 24px;
+            font-weight: 700;
+            font-size: 16px;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .automation-card.primary .automation-header { background: #0ea5e9; }
+        .automation-card.secondary .automation-header { background: #8b5cf6; }
+
+        .automation-body {
+            padding: 24px;
+            background: white;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========== COVER PAGE ========== -->
+    <div class="cover-page">
+        <div class="cover-content">
+            <div class="cover-badge">Seeed Studio Rangers Program</div>
+            <div class="cover-logo">🏭</div>
+            <h1 class="cover-title">Smart Office HVAC<br>Energy Optimization</h1>
+            <p class="cover-subtitle">A simulation-based automation scenario using Home Assistant for intelligent energy management in commercial office spaces</p>
+            <div class="cover-meta">
+                <div class="cover-meta-item">
+                    <div class="cover-meta-label">Submitted By</div>
+                    <div class="cover-meta-value">Akash Mhais</div>
+                </div>
+                <div class="cover-meta-item">
+                    <div class="cover-meta-label">Assignment</div>
+                    <div class="cover-meta-value">Ranger 3.0 – L1</div>
+                </div>
+                <div class="cover-meta-item">
+                    <div class="cover-meta-label">Date</div>
+                    <div class="cover-meta-value">March 2026</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <div class="content">
+
+        <!-- ===== SECTION 1: PROBLEM STATEMENT ===== -->
+        <div class="section">
+            <div class="section-number red">1</div>
+            <h2 class="section-title">Problem Statement</h2>
+            <p class="section-desc">Understanding the "Energy Consumption Black Box" in commercial office buildings — where energy is consumed without visibility or control.</p>
+
+            <div class="card">
+                <div class="card-title">
+                    <div class="card-icon" style="background:#fef2f2; color:#dc2626;">⚡</div>
+                    The Energy Black Box Problem
+                </div>
+                <p>In a typical <strong>500 sqm commercial office building</strong>, HVAC systems (heating, ventilation, and air conditioning) operate continuously regardless of actual occupancy levels. Facility managers rely on total meter data alone, creating an <strong>"Energy Consumption Black Box"</strong> — they know the total bill, but have no idea <em>where</em> or <em>who</em> is wasting energy.</p>
+
+                <div class="callout info" style="margin-top: 20px;">
+                    <div class="callout-icon">📊</div>
+                    <div class="callout-text">
+                        <strong>Key Statistic (US EPA)</strong>
+                        30% of energy in commercial buildings is typically wasted. Implementing sub-metering and intelligent automation can lead to 15–20% energy savings.
+                    </div>
+                </div>
+
+                <div class="pain-grid">
+                    <div class="pain-item">
+                        <div class="icon">🌡️</div>
+                        <h4>Continuous HVAC Operation</h4>
+                        <p>AC runs 24/7 regardless of occupancy — cooling empty rooms and wasting 25–30% energy.</p>
+                    </div>
+                    <div class="pain-item">
+                        <div class="icon">👁️</div>
+                        <h4>Zero Visibility</h4>
+                        <p>No real-time monitoring of individual zone consumption. Only total meter readings available.</p>
+                    </div>
+                    <div class="pain-item">
+                        <div class="icon">🔧</div>
+                        <h4>Manual Operation</h4>
+                        <p>HVAC managed by "feel" — adjusting temperature based on complaints rather than data.</p>
+                    </div>
+                    <div class="pain-item">
+                        <div class="icon">🔒</div>
+                        <h4>Vendor Lock-in</h4>
+                        <p>Existing BMS systems are proprietary with expensive licensing and limited integration.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stat-row">
+                <div class="stat-card">
+                    <div class="stat-value">30%</div>
+                    <div class="stat-label">Energy Wasted</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" style="color: var(--danger);">₹0</div>
+                    <div class="stat-label">Real-time Visibility</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" style="color: var(--warning);">24/7</div>
+                    <div class="stat-label">HVAC Running Time</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- ===== SECTION 2: SYSTEM ARCHITECTURE ===== -->
+        <div class="section">
+            <div class="section-number blue">2</div>
+            <h2 class="section-title">System Architecture</h2>
+            <p class="section-desc">End-to-end system design showing sensor data flow through Home Assistant to automated actions and real-time monitoring.</p>
+
+            <div class="arch-container">
+                <img src="screenshots/architecture_diagram.png" alt="System Architecture Diagram">
+            </div>
+
+            <div class="card" style="margin-top: 24px;">
+                <div class="card-title">
+                    <div class="card-icon" style="background:#dbeafe; color:#1d4ed8;">🔗</div>
+                    Data Flow Description
+                </div>
+
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Component</th>
+                            <th>Function</th>
+                            <th>Technology</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Temperature Sensor</strong></td>
+                            <td>Monitors ambient temperature in each zone</td>
+                            <td>DHT22 / SHT30 via ESPHome</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Motion Sensor</strong></td>
+                            <td>Detects occupancy in office zones</td>
+                            <td>PIR / mmWave radar</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Energy Meter</strong></td>
+                            <td>Measures real-time power consumption</td>
+                            <td>CT Clamp / Smart Plug</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Home Assistant Green</strong></td>
+                            <td>Central hub for device management & automation</td>
+                            <td>HA OS on dedicated hardware</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Automation Engine</strong></td>
+                            <td>Executes rules based on triggers & conditions</td>
+                            <td>HA Automation YAML</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Dashboard</strong></td>
+                            <td>Unified view of all metrics and controls</td>
+                            <td>HA Lovelace UI</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Notifications</strong></td>
+                            <td>Alerts for abnormal patterns</td>
+                            <td>HA Companion App</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="callout warning">
+                    <div class="callout-icon">⚠️</div>
+                    <div class="callout-text">
+                        <strong>Important: Value-Added Optimization Layer</strong>
+                        This system operates as a value-added optimization layer. Per Seeed Studio's guidelines, it does NOT interfere with life-critical systems such as fire protection, elevator control, high-voltage distribution, or medical equipment. Monitoring-only for safety systems.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- ===== SECTION 3: AUTOMATION LOGIC ===== -->
+        <div class="section">
+            <div class="section-number purple">3</div>
+            <h2 class="section-title">Automation Logic</h2>
+            <p class="section-desc">Two complementary automations working together to optimize energy consumption while maintaining occupant comfort.</p>
+
+            <!-- Automation 1: Smart AC ON -->
+            <div class="automation-card primary">
+                <div class="automation-header">
+                    <span>🌡️</span> Automation 1: Smart HVAC Activation
+                </div>
+                <div class="automation-body">
+                    <p style="margin-bottom: 16px; color: var(--text-muted);">Activates cooling only when the zone is occupied AND temperature exceeds comfort threshold. Prevents unnecessary HVAC operation in empty spaces.</p>
+
+                    <div class="automation-flow">
+                        <div class="flow-step">
+                            <div class="flow-connector">
+                                <div class="flow-dot trigger">T</div>
+                                <div class="flow-line"></div>
+                            </div>
+                            <div class="flow-content">
+                                <h4 class="trigger-label">Trigger</h4>
+                                <p>Motion sensor detects occupancy (<code>binary_sensor.office_motion</code> → ON)</p>
+                            </div>
+                        </div>
+                        <div class="flow-step">
+                            <div class="flow-connector">
+                                <div class="flow-dot condition">C</div>
+                                <div class="flow-line"></div>
+                            </div>
+                            <div class="flow-content">
+                                <h4 class="condition-label">Condition</h4>
+                                <p>Temperature exceeds 27°C (<code>sensor.office_temperature</code> &gt; 27)</p>
+                            </div>
+                        </div>
+                        <div class="flow-step">
+                            <div class="flow-connector">
+                                <div class="flow-dot action">A</div>
+                            </div>
+                            <div class="flow-content">
+                                <h4 class="action-label">Action</h4>
+                                <p>Turn ON AC system + Send notification to facility manager</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dot red"></div>
+                            <div class="code-dot yellow"></div>
+                            <div class="code-dot green"></div>
+                            <span class="code-title">automation_hvac_on.yaml</span>
+                        </div>
+                        <div class="code-body">
+<pre><span class="yaml-comment"># Smart HVAC Activation – Occupancy + Temperature Based</span>
+<span class="yaml-key">alias:</span> <span class="yaml-string">"Smart HVAC – Activate on Occupancy"</span>
+<span class="yaml-key">description:</span> <span class="yaml-string">"Turn on AC when motion detected and temperature exceeds comfort threshold"</span>
+<span class="yaml-key">trigger:</span>
+  - <span class="yaml-key">platform:</span> <span class="yaml-value">state</span>
+    <span class="yaml-key">entity_id:</span> <span class="yaml-value">binary_sensor.office_motion</span>
+    <span class="yaml-key">from:</span> <span class="yaml-string">"off"</span>
+    <span class="yaml-key">to:</span> <span class="yaml-string">"on"</span>
+<span class="yaml-key">condition:</span>
+  - <span class="yaml-key">condition:</span> <span class="yaml-value">numeric_state</span>
+    <span class="yaml-key">entity_id:</span> <span class="yaml-value">sensor.office_temperature</span>
+    <span class="yaml-key">above:</span> <span class="yaml-value">27</span>
+<span class="yaml-key">action:</span>
+  - <span class="yaml-key">service:</span> <span class="yaml-value">climate.set_hvac_mode</span>
+    <span class="yaml-key">target:</span>
+      <span class="yaml-key">entity_id:</span> <span class="yaml-value">climate.office_ac</span>
+    <span class="yaml-key">data:</span>
+      <span class="yaml-key">hvac_mode:</span> <span class="yaml-value">cool</span>
+  - <span class="yaml-key">service:</span> <span class="yaml-value">climate.set_temperature</span>
+    <span class="yaml-key">target:</span>
+      <span class="yaml-key">entity_id:</span> <span class="yaml-value">climate.office_ac</span>
+    <span class="yaml-key">data:</span>
+      <span class="yaml-key">temperature:</span> <span class="yaml-value">24</span>
+  - <span class="yaml-key">service:</span> <span class="yaml-value">notify.mobile_app</span>
+    <span class="yaml-key">data:</span>
+      <span class="yaml-key">title:</span> <span class="yaml-string">"🌡️ HVAC Activated"</span>
+      <span class="yaml-key">message:</span> <span class="yaml-string">"Office AC turned ON – Temp: {{ states('sensor.office_temperature') }}°C"</span>
+<span class="yaml-key">mode:</span> <span class="yaml-value">single</span></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Automation 2: Energy Saving AC OFF -->
+            <div class="automation-card secondary">
+                <div class="automation-header">
+                    <span>💚</span> Automation 2: Energy Saving – Auto Shutdown
+                </div>
+                <div class="automation-body">
+                    <p style="margin-bottom: 16px; color: var(--text-muted);">Automatically shuts off HVAC when no occupancy is detected for 15 minutes. This prevents the common waste pattern of cooling empty offices.</p>
+
+                    <div class="automation-flow">
+                        <div class="flow-step">
+                            <div class="flow-connector">
+                                <div class="flow-dot trigger">T</div>
+                                <div class="flow-line"></div>
+                            </div>
+                            <div class="flow-content">
+                                <h4 class="trigger-label">Trigger</h4>
+                                <p>No motion detected for 15 minutes (<code>binary_sensor.office_motion</code> → OFF for 00:15:00)</p>
+                            </div>
+                        </div>
+                        <div class="flow-step">
+                            <div class="flow-connector">
+                                <div class="flow-dot action">A</div>
+                            </div>
+                            <div class="flow-content">
+                                <h4 class="action-label">Action</h4>
+                                <p>Turn OFF AC + Log energy event + Notify facility manager</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <div class="code-dot red"></div>
+                            <div class="code-dot yellow"></div>
+                            <div class="code-dot green"></div>
+                            <span class="code-title">automation_hvac_off.yaml</span>
+                        </div>
+                        <div class="code-body">
+<pre><span class="yaml-comment"># Energy Saving – Auto Shutdown on No Occupancy</span>
+<span class="yaml-key">alias:</span> <span class="yaml-string">"Energy Saving – HVAC Auto Shutdown"</span>
+<span class="yaml-key">description:</span> <span class="yaml-string">"Turn off AC when no motion detected for 15 minutes to save energy"</span>
+<span class="yaml-key">trigger:</span>
+  - <span class="yaml-key">platform:</span> <span class="yaml-value">state</span>
+    <span class="yaml-key">entity_id:</span> <span class="yaml-value">binary_sensor.office_motion</span>
+    <span class="yaml-key">to:</span> <span class="yaml-string">"off"</span>
+    <span class="yaml-key">for:</span>
+      <span class="yaml-key">minutes:</span> <span class="yaml-value">15</span>
+<span class="yaml-key">action:</span>
+  - <span class="yaml-key">service:</span> <span class="yaml-value">climate.set_hvac_mode</span>
+    <span class="yaml-key">target:</span>
+      <span class="yaml-key">entity_id:</span> <span class="yaml-value">climate.office_ac</span>
+    <span class="yaml-key">data:</span>
+      <span class="yaml-key">hvac_mode:</span> <span class="yaml-value">"off"</span>
+  - <span class="yaml-key">service:</span> <span class="yaml-value">notify.mobile_app</span>
+    <span class="yaml-key">data:</span>
+      <span class="yaml-key">title:</span> <span class="yaml-string">"💚 Energy Saved"</span>
+      <span class="yaml-key">message:</span> <span class="yaml-string">"Office AC turned OFF – No occupancy for 15 min"</span>
+<span class="yaml-key">mode:</span> <span class="yaml-value">single</span></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Automation 3: Energy Warning -->
+            <div class="warning-box">
+                <h4>🔔 Warning System: Energy Consumption Alert</h4>
+                <p>If daily energy consumption exceeds the baseline average by <strong>20%</strong>, the system sends an immediate mobile notification to the facility manager. This alert enables proactive investigation — identifying which zone is over-consuming before the monthly bill arrives.</p>
+            </div>
+
+            <div class="code-block">
+                <div class="code-header">
+                    <div class="code-dot red"></div>
+                    <div class="code-dot yellow"></div>
+                    <div class="code-dot green"></div>
+                    <span class="code-title">automation_energy_alert.yaml</span>
+                </div>
+                <div class="code-body">
+<pre><span class="yaml-comment"># Energy Consumption Alert – Exceeds Baseline by 20%</span>
+<span class="yaml-key">alias:</span> <span class="yaml-string">"Energy Alert – Overconsumption Warning"</span>
+<span class="yaml-key">trigger:</span>
+  - <span class="yaml-key">platform:</span> <span class="yaml-value">numeric_state</span>
+    <span class="yaml-key">entity_id:</span> <span class="yaml-value">sensor.daily_energy_consumption</span>
+    <span class="yaml-key">above:</span> <span class="yaml-value">input_number.energy_baseline_120pct</span>
+<span class="yaml-key">action:</span>
+  - <span class="yaml-key">service:</span> <span class="yaml-value">notify.mobile_app</span>
+    <span class="yaml-key">data:</span>
+      <span class="yaml-key">title:</span> <span class="yaml-string">"⚠️ Energy Alert"</span>
+      <span class="yaml-key">message:</span> <span class="yaml-string">"Daily consumption {{ states('sensor.daily_energy_consumption') }} kWh exceeds baseline by 20%!"</span>
+      <span class="yaml-key">data:</span>
+        <span class="yaml-key">priority:</span> <span class="yaml-value">high</span>
+<span class="yaml-key">mode:</span> <span class="yaml-value">single</span></pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- ===== SECTION 4: DASHBOARD SCREENSHOTS ===== -->
+        <div class="section">
+            <div class="section-number green">4</div>
+            <h2 class="section-title">Dashboard & Demo</h2>
+            <p class="section-desc">Screenshots from the official Home Assistant demo environment demonstrating the unified management dashboard, energy monitoring, and device control capabilities.</p>
+
+            <div class="screenshot-container">
+                <img src="screenshots/ha_dashboard_main.png" alt="Home Assistant Main Dashboard">
+                <div class="screenshot-caption">📊 Home Assistant Dashboard — Unified device control with real-time temperature, motion, energy status, and climate information across multiple zones</div>
+            </div>
+
+            <div class="screenshot-container">
+                <img src="screenshots/ha_energy_page.png" alt="Energy Distribution Dashboard">
+                <div class="screenshot-caption">⚡ Energy Distribution Dashboard — Real-time power flow visualization showing grid consumption, solar generation, battery storage, and cost breakdown</div>
+            </div>
+
+            <div class="screenshot-container">
+                <img src="screenshots/ha_automations_list.png" alt="Automations Overview">
+                <div class="screenshot-caption">⚙️ Automations Overview — Dashboard view showing device control, sensor readings, and automation-ready entities</div>
+            </div>
+
+            <div class="callout info">
+                <div class="callout-icon">💡</div>
+                <div class="callout-text">
+                    <strong>Demo Environment</strong>
+                    These screenshots were captured from the official Home Assistant demo at <code>demo.home-assistant.io</code>. In a production deployment, the dashboard would be customized with zone-specific HVAC controls, occupancy maps, and energy consumption graphs per floor/zone.
+                </div>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- ===== SECTION 5: BUSINESS VALUE ===== -->
+        <div class="section">
+            <div class="section-number orange">5</div>
+            <h2 class="section-title">Business Impact</h2>
+            <p class="section-desc">Quantified benefits and strategic advantages of implementing intelligent HVAC optimization with Home Assistant.</p>
+
+            <div class="value-grid">
+                <div class="value-card savings">
+                    <div class="icon">💰</div>
+                    <h4>15–20% Energy Savings</h4>
+                    <p>Occupancy-based HVAC control eliminates the #1 source of waste — cooling empty zones. EPA data confirms this saving potential with sub-metering and automation.</p>
+                </div>
+                <div class="value-card visibility">
+                    <div class="icon">📊</div>
+                    <h4>Transparent Monitoring</h4>
+                    <p>Real-time energy dashboards replace the "black box" with per-zone consumption visibility. Managers can identify waste patterns and optimize proactively.</p>
+                </div>
+                <div class="value-card integration">
+                    <div class="icon">🔗</div>
+                    <h4>Cross-Brand Integration</h4>
+                    <p>Home Assistant supports 2,800+ integrations. Connect any sensor, actuator, or BMS brand into a unified system — no vendor lock-in, no expensive licensing.</p>
+                </div>
+                <div class="value-card reliability">
+                    <div class="icon">🏠</div>
+                    <h4>Local-First Reliability</h4>
+                    <p>All automation runs locally on Home Assistant Green — no cloud dependency. System operates even during internet outages, ensuring continuous building management.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">
+                    <div class="card-icon" style="background:#d1fae5; color:#059669;">📈</div>
+                    ROI Analysis
+                </div>
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Metric</th>
+                            <th>Before (Traditional)</th>
+                            <th>After (HA Optimized)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Monthly Energy Cost</strong></td>
+                            <td>₹50,000</td>
+                            <td>₹40,000 – ₹42,500</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Energy Visibility</strong></td>
+                            <td>Total meter only</td>
+                            <td>Per-zone real-time</td>
+                        </tr>
+                        <tr>
+                            <td><strong>HVAC Control</strong></td>
+                            <td>Manual / schedule-based</td>
+                            <td>Occupancy + sensor driven</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Alert System</strong></td>
+                            <td>None (monthly bill surprise)</td>
+                            <td>Real-time abnormality alerts</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Annual Savings</strong></td>
+                            <td>—</td>
+                            <td>₹90,000 – ₹1,20,000</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Implementation Cost</strong></td>
+                            <td>—</td>
+                            <td>₹15,000 – ₹25,000 (one-time)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Payback Period</strong></td>
+                            <td>—</td>
+                            <td>2–3 months</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- ===== SECTION 6: FUTURE EXTENSION ===== -->
+        <div class="section">
+            <div class="section-number teal">6</div>
+            <h2 class="section-title">Future Extension</h2>
+            <p class="section-desc">Roadmap for scaling from basic automation to AI-powered predictive energy management — connecting January, February, and future training modules.</p>
+
+            <div class="future-timeline">
+                <div class="future-item">
+                    <div class="phase-tag p1">Phase 1 — Current</div>
+                    <h4>Sensor-Based Occupancy Automation</h4>
+                    <p>Deploy PIR + temperature sensors connected via ESPHome to Home Assistant. Implement rule-based HVAC control and real-time energy monitoring dashboards. This is the foundation layer implemented in this assignment.</p>
+                </div>
+
+                <div class="future-item">
+                    <div class="phase-tag p2">Phase 2 — Edge AI Integration</div>
+                    <h4>Jetson-Based Intelligent Occupancy Detection</h4>
+                    <p>Replace basic PIR sensors with <strong>NVIDIA Jetson</strong>-powered camera analytics for accurate headcount and zone mapping. Use computer vision for precise occupancy detection, enabling per-desk HVAC optimization. This connects the <em>Edge AI & Computer Vision</em> training module.</p>
+                </div>
+
+                <div class="future-item">
+                    <div class="phase-tag p2">Phase 2 — Predictive Control</div>
+                    <h4>Historical Trend Analysis & Predictive HVAC</h4>
+                    <p>Analyze historical occupancy and temperature data to predict HVAC needs. Pre-cool zones 10 minutes before expected arrival. Reduce peak load by distributing cooling across time slots.</p>
+                </div>
+
+                <div class="future-item">
+                    <div class="phase-tag p3">Phase 3 — Multi-Building Scale</div>
+                    <h4>Enterprise Energy Management Platform</h4>
+                    <p>Scale to multiple buildings with centralized dashboards. Cross-building energy comparison, fleet-level optimization, and integration with Modbus-compatible industrial HVAC systems. Add automated monthly reporting and energy compliance tracking.</p>
+                </div>
+
+                <div class="future-item">
+                    <div class="phase-tag p3">Phase 3 — Advanced Analytics</div>
+                    <h4>Load Forecasting & Grid Integration</h4>
+                    <p>Implement ML-based load forecasting for peak management. Integrate with smart grid APIs for demand-response participation. Optimize battery storage scheduling based on predicted consumption patterns.</p>
+                </div>
+            </div>
+
+            <div class="callout info">
+                <div class="callout-icon">🧠</div>
+                <div class="callout-text">
+                    <strong>Training Integration</strong>
+                    This roadmap directly connects the <strong>M1 Device Integration & Intelligent Control</strong> training with future modules on Edge AI (Jetson) and cloud analytics. The architecture is designed to be progressively enhanced without replacing the core Home Assistant infrastructure.
+                </div>
+            </div>
+
+        <div class="divider"></div>
+
+        <!-- ===== SECTION 7: AI-DRIVEN INTELLIGENT CONTROL (V2.0) ===== -->
+        <div class="section">
+            <div class="section-number indigo" style="background: #e0e7ff; color: #4338ca;">7</div>
+            <h2 class="section-title">The Road to Autonomy — AI-Driven Evolution (V2.0)</h2>
+            <p class="section-desc">Transitioning from simple "Trigger-Action" rules to an intelligent, agentic system design. This roadmap incorporates advanced AI Task entities and local-first LLM orchestration.</p>
+
+            <!-- 7.1 Scenario-Based Orchestration -->
+            <div class="card">
+                <div class="card-title">
+                    <div class="card-icon" style="background:#e0e7ff; color:#4338ca;">🧊</div>
+                    7.1 Context-Aware Scenario Orchestration
+                </div>
+                <p>Modern spatial intelligence moves beyond point-to-point logic (one sensor → one device). Real-world deployments require <strong>Scenario Modes</strong> where multiple devices and rules are orchestrated together based on the context of the room.</p>
+                
+                <div class="callout info" style="margin-top: 16px;">
+                    <div class="callout-icon">👥</div>
+                    <div class="callout-text">
+                        <strong>Example: "Meeting Mode"</strong><br>
+                        When a meeting is detected via a calendar integration or an input helper, the system simultaneously sets the AC to 23°C, dims perimeter lights to 50% for screen visibility, and mutes non-essential office notifications.
+                    </div>
+                </div>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <div class="code-dot red"></div>
+                        <div class="code-dot yellow"></div>
+                        <div class="code-dot green"></div>
+                        <span class="code-title">script_meeting_mode.yaml</span>
+                    </div>
+                    <div class="code-body">
+<pre><span class="yaml-comment"># Orchestrating multiple devices into a single contextual mode</span>
+<span class="yaml-key">activate_meeting_mode:</span>
+  <span class="yaml-key">sequence:</span>
+    <span class="yaml-key">service:</span> <span class="yaml-value">input_boolean.turn_on</span>
+    <span class="yaml-key">target:</span>
+      <span class="yaml-key">entity_id:</span> <span class="yaml-value">input_boolean.meeting_in_progress</span>
+    <span class="yaml-key">service:</span> <span class="yaml-value">climate.set_temperature</span>
+    <span class="yaml-key">data:</span> { <span class="yaml-key">temperature:</span> <span class="yaml-value">23</span>, <span class="yaml-key">hvac_mode:</span> <span class="yaml-value">cool</span> }
+    <span class="yaml-key">target:</span>
+      <span class="yaml-key">entity_id:</span> <span class="yaml-value">climate.office_ac</span>
+    <span class="yaml-key">service:</span> <span class="yaml-value">light.turn_on</span>
+    <span class="yaml-key">data:</span> { <span class="yaml-key">brightness_pct:</span> <span class="yaml-value">50</span> }
+    <span class="yaml-key">target:</span>
+      <span class="yaml-key">entity_id:</span> <span class="yaml-value">light.conference_room_main</span></pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 7.2 AI Task & Vision Intelligence -->
+            <div class="card">
+                <div class="card-title">
+                    <div class="card-icon" style="background:#ccfbf1; color:#0d9488;">👁️</div>
+                    7.2 Leveraging Advanced Technical Interfaces (AI Task)
+                </div>
+                <p>By integrating the <strong>XIAO ESP32-S3 Sense</strong> and Home Assistant's <strong>AI Task Entity</strong>, we move from "motion detection" to "vision-based understanding". The system can process snapshots locally to perform complex decision-making.</p>
+
+                <div class="code-block" style="margin-top: 16px;">
+                    <div class="code-header">
+                        <span class="code-title">AI-Driven Occupancy Scaling</span>
+                    </div>
+                    <div class="code-body">
+<pre><span class="yaml-comment"># Dynamic HVAC scaling based on AI-processed person count</span>
+<span class="yaml-key">action:</span>
+  - <span class="yaml-key">service:</span> <span class="yaml-value">ai_task.generate_data</span>
+    <span class="yaml-key">data:</span>
+      <span class="yaml-key">instruction:</span> <span class="yaml-string">"Count the number of people in this image and return as JSON: {count: number}"</span>
+      <span class="yaml-key">attachment:</span> <span class="yaml-value">camera.office_xiao_s3</span>
+    <span class="yaml-key">response_variable:</span> <span class="yaml-value">occupancy_result</span>
+  - <span class="yaml-key">service:</span> <span class="yaml-value">climate.set_temperature</span>
+    <span class="yaml-key">data:</span>
+      <span class="yaml-key">temperature:</span> <span class="yaml-string">'{{ 24 - (occupancy_result.count / 5) | int }}'</span> <span class="yaml-comment"># Adjust cooling power by density</span></pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 7.3 Agentic AI with OpenClaw -->
+            <div class="card">
+                <div class="card-title">
+                    <div class="card-icon" style="background:#fef3c7; color:#92400e;">🤖</div>
+                    7.3 Local-First Agentic AI with OpenClaw
+                </div>
+                <p>The final step in this evolution is the deployment of **OpenClaw** on the **reComputer R1024**. This allows for a "Private AI" agent that can automatically generate rule definitions in JSON format based on operational goals (e.g., "Maximize energy savings between 6 PM - 9 PM").</p>
+                
+                <div class="comparison-table" style="margin-top: 16px;">
+                    <table style="width: 100%;">
+                        <thead>
+                            <tr>
+                                <th style="background: #92400e; padding: 14px 20px; font-size: 13px; font-weight: 600; text-align: left; text-transform: uppercase;">Manual Setup (Old)</th>
+                                <th style="background: #c2410c; padding: 14px 20px; font-size: 13px; font-weight: 600; text-align: left; text-transform: uppercase;">AI-Driven (OpenClaw V2.0)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>User manually writes YAML for every device</td>
+                                <td>User speaks a natural goal (Goal-Oriented)</td>
+                            </tr>
+                            <tr>
+                                <td>Point-to-point hardcoded triggers</td>
+                                <td>AI identifies and bridges multiple sensors</td>
+                            </tr>
+                            <tr>
+                                <td>Static rules requiring manual updates</td>
+                                <td>Local Agent auto-generates JSON rule updates</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="callout warning">
+                    <div class="callout-icon">🏗️</div>
+                    <div class="callout-text">
+                        <strong>The Vision: Agentic Spatial Hub</strong><br>
+                        By combining the <strong>reComputer's industrial connectivity</strong> with **OpenClaw's local LLM capability**, we transform the Home Assistant gateway into an autonomous decision-maker that prioritizes both privacy and operational efficiency.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- ===== AUTOMATION SCENARIO SUMMARY (Page 35 Format) ===== -->
+        <div class="section">
+            <div class="section-number blue">★</div>
+            <h2 class="section-title">Automation Scenario Summary</h2>
+            <p class="section-desc">Formatted as per the assignment requirement (Page 35) — identifying the most valuable automation scenario for Home Assistant.</p>
+
+            <div class="card" style="border: 2px solid var(--primary); border-radius: 16px;">
+                <table class="comparison-table" style="margin: 0;">
+                    <thead>
+                        <tr>
+                            <th style="width: 30%;">Field</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>📍 Location</strong></td>
+                            <td>500 sqm commercial office building with centralized HVAC system</td>
+                        </tr>
+                        <tr>
+                            <td><strong>⚠️ Pain Point</strong></td>
+                            <td>HVAC operates continuously regardless of occupancy → 25–30% energy waste with zero visibility into consumption patterns ("Energy Black Box")</td>
+                        </tr>
+                        <tr>
+                            <td><strong>🔔 HA Warning</strong></td>
+                            <td>If energy consumption exceeds daily baseline average by 20%, Home Assistant sends an immediate mobile notification to the facility manager</td>
+                        </tr>
+                        <tr>
+                            <td><strong>🎯 Trigger Condition</strong></td>
+                            <td><strong>ON:</strong> Motion detected + Temperature > 27°C → Turn AC ON<br><strong>OFF:</strong> No motion for 15 min → Turn AC OFF and log event</td>
+                        </tr>
+                        <tr>
+                            <td><strong>💰 Business Value</strong></td>
+                            <td>15–20% energy savings (₹90K–₹1.2L/year), transparent monitoring, cross-brand integration, local-first operation with no vendor lock-in</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ========== FOOTER ========== -->
+    <div class="footer">
+        <p class="name">Akash Mhais</p>
+        <p style="margin-top: 4px;">Mechatronics Engineer • Industrial Automation • AI Integration</p>
+        <p style="margin-top: 12px;">Seeed Studio Rangers Program 3.0 – Level 1 Assignment</p>
+        <p style="margin-top: 4px; font-size: 12px; color: #94a3b8;">Submitted: March 2026 | Environment: Home Assistant Demo</p>
+    </div>
+
+</body>
+</html>

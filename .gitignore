@@ -1,0 +1,7 @@
+# External materials
+*.pdf
+
+# Temp files
+*.tmp
+.DS_Store
+Thumbs.db
